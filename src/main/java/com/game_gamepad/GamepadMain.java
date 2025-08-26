@@ -1,15 +1,16 @@
 package com.game_gamepad;
 
+import java.sql.SQLException;
 import java.util.Scanner;
 
 public class GamepadMain {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws SQLException {
         Scanner scan = new Scanner(System.in);
         DataManager manager = new DataManager();
 
         while(true){
             System.out.println("게임 패드 스펙 관리 메뉴 선택");
-            System.out.println("0:종료, 1:전체 목록 조회, 2:신규 게임 패드 등록, 3:게임 패드 정보 수정, 4: 총 등록된 게임 패드 수, 5: 게임 패드 삭제, 6: 특정 게임 패드 정보 조회, 7: 특정 브랜드 조회, 8: 고 폴링 레이트 모델만 조회, 9: 백 버튼 있는 모델만 조회");
+            System.out.println("0 : 종료, 1 : 전체 목록 조회, 2 : 신규 게임 패드 등록, 3 : 게임 패드 정보 수정, 4 : 총 등록된 게임 패드 수, 5 : 게임 패드 삭제, 6 : 특정 게임 패드 정보 조회, 7 : 특정 브랜드 조회, 8 : 고 폴링 레이트 모델만 조회, 9 : 백 버튼 있는 모델만 조회");
 
             int gamepadmenu = scan.nextInt();
             switch(gamepadmenu) {

@@ -50,7 +50,7 @@ public class DataManager {
         bean.setSensor("pass-through");
         bean.setWeight(138);
         bean.setPolling_rate(125);
-        bean.setBack_button(0);
+        bean.setBack_button(false);
         bean.setKey_mapping_app("backbone");
 
         cnt = gdao.insertData(bean);
@@ -85,7 +85,7 @@ public class DataManager {
         bean.setSensor("pass-through");
         bean.setWeight(138);
         bean.setPolling_rate(125);
-        bean.setBack_button(0);
+        bean.setBack_button(false);
         bean.setKey_mapping_app("backbone");
     }
 
@@ -129,7 +129,7 @@ public class DataManager {
             String sensor = someone.getSensor();
             int weight = someone.getWeight();
             int polling_rate = someone.getPolling_rate();
-            int back_button = someone.getBack_button();
+            Boolean back_button = someone.getBack_button();
             String key_mapping_app = someone.getKey_mapping_app();
             String message = serial_number + "\t" + brand_code + "\t" + battery + "\t" + oscillatory_function + "\t" + sensor + "\t" + weight + "\t" + polling_rate + "\t" + back_button + "\t" + key_mapping_app;
             System.out.println(message);
@@ -151,14 +151,21 @@ public class DataManager {
         int threshold = 125;
         System.out.println("고 폴링 레이트(" + threshold + "Hz 초과) 게임패드 목록:");
 
-            for (Gamepad gamepad : gamepads) {
-                if (gamepad.getPolling_rate() > threshold) {
-                    String message = "- " + gamepad.getBrand_code() + " (" + gamepad.getPolling_rate() + "Hz)";
-                    System.out.println(message);
-                }
+        for (Gamepad gamepad : gamepads) {
+            if (gamepad.getPolling_rate() > threshold) {
+                String message = "- " + gamepad.getBrand_code() + " (" + gamepad.getPolling_rate() + "Hz)";
+                System.out.println(message);
             }
         }
+    }
 
-        public void findModelsWithBackButton () {
+    public void findModelsWithBackButton() throws SQLException {
+        List<Gamepad> gamepads = gdao.findModelsWithBackButton();
+        System.out.println("백 버튼이 있는 게임 패드 목록 :");
+
+        for (Gamepad gamepad : gamepads) {
+            String message = "- 브랜드 코드 : " + gamepad.getBrand_code() + ", 폴링 레이트 : " + gamepad.getPolling_rate() + "Hz" + ", 백 버튼 있음 : " + gamepad.getBack_button();
+            System.out.println(message);
         }
     }
+}

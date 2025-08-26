@@ -9,10 +9,10 @@ public class Gamepad {
     private String sensor;
     private int weight;
     private int polling_rate;
-    private int back_button;
+    private Boolean back_button;
     private String key_mapping_app;
 
-    public Gamepad(String serial_number, String brand_code, String connection_mode, String battery, String oscillatory_function, String sensor, int weight, int polling_rate, int back_button, String key_mapping_app) {
+    public Gamepad(String serial_number, String brand_code, String connection_mode, String battery, String oscillatory_function, String sensor, int weight, int polling_rate, Boolean back_button, String key_mapping_app) {
         this.serial_number = serial_number;
         this.brand_code = brand_code;
         this.connection_mode = connection_mode;
@@ -109,11 +109,11 @@ public class Gamepad {
         this.polling_rate = polling_rate;
     }
 
-    public int getBack_button() {
+    public Boolean getBack_button() {
         return back_button;
     }
 
-    public void setBack_button(int back_button) {
+    public void setBack_button(Boolean back_button) {
         this.back_button = back_button;
     }
 

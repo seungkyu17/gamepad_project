@@ -32,7 +32,7 @@ public class GamepadDao extends SuperDao {
                 bean.setSensor(rs.getString("sensor"));
                 bean.setWeight(rs.getInt("weight"));
                 bean.setPolling_rate(rs.getInt("polling_rate"));
-                bean.setBack_button(rs.getInt("back_button"));
+                bean.setBack_button(rs.getBoolean("back_button"));
                 bean.setKey_mapping_app(rs.getString("key_mapping_app"));
 
                 gamepads.add(bean);
@@ -77,7 +77,7 @@ public class GamepadDao extends SuperDao {
             pstmt.setString(6, bean.getSensor());
             pstmt.setInt(7, bean.getWeight());
             pstmt.setInt(8, bean.getPolling_rate());
-            pstmt.setInt(9, bean.getBack_button());
+            pstmt.setBoolean(9, bean.getBack_button());
             pstmt.setString(10, bean.getKey_mapping_app());
 
             cnt = pstmt.executeUpdate();
@@ -124,7 +124,7 @@ public class GamepadDao extends SuperDao {
             pstmt.setString(6, bean.getSensor());
             pstmt.setInt(7, bean.getWeight());
             pstmt.setInt(8, bean.getPolling_rate());
-            pstmt.setInt(9, bean.getBack_button());
+            pstmt.setBoolean(9, bean.getBack_button());
             pstmt.setString(10, bean.getKey_mapping_app());
 
             cnt = pstmt.executeUpdate();
@@ -213,7 +213,7 @@ public class GamepadDao extends SuperDao {
                 bean.setSensor(rs.getString("sensor"));
                 bean.setWeight(rs.getInt("weight"));
                 bean.setPolling_rate(rs.getInt("polling_rate"));
-                bean.setBack_button(rs.getInt("back_button"));
+                bean.setBack_button(rs.getBoolean("back_button"));
                 bean.setKey_mapping_app(rs.getString("key_mapping_app"));
             }
         } catch (Exception ex) {
@@ -297,7 +297,7 @@ public class GamepadDao extends SuperDao {
                 bean.setSensor(rs.getString("sensor"));
                 bean.setWeight(rs.getInt("weight"));
                 bean.setPolling_rate(rs.getInt("polling_rate"));
-                bean.setBack_button(rs.getInt("back_button"));
+                bean.setBack_button(rs.getBoolean("back_button"));
                 bean.setKey_mapping_app(rs.getString("key_mapping_app"));
 
                 gamepads.add(bean);
@@ -345,6 +345,37 @@ public class GamepadDao extends SuperDao {
         } catch (SQLException e) {
             e.printStackTrace();
             throw new RuntimeException("DB 조회 실패: " + e.getMessage());
+        }
+
+        return gamepads;
+    }
+
+    public List<Gamepad> findModelsWithBackButton() throws SQLException {
+        List<Gamepad> gamepads = new ArrayList<Gamepad>();
+        String sql = "select * from gamepads where back_button = ?";
+
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setBoolean(1, true);
+            ResultSet rs = pstmt.executeQuery();
+
+            while (rs.next()) {
+                Gamepad gamepad = new Gamepad();
+                gamepad.setSerial_number(rs.getString("serial_number"));
+                gamepad.setBrand_code(rs.getString("brand_code"));
+                gamepad.setConnection_mode(rs.getString("connection_mode"));
+                gamepad.setBattery(rs.getString("battery"));
+                gamepad.setOscillatory_function(rs.getString("oscillatory_function"));
+                gamepad.setSensor(rs.getString("sensor"));
+                gamepad.setWeight(rs.getInt("weight"));
+                gamepad.setPolling_rate(rs.getInt("polling_rate"));
+                gamepad.setBack_button(rs.getBoolean("back_button"));
+                gamepad.setKey_mapping_app(rs.getString("key_mapping_app"));
+                gamepads.add(gamepad);
+            }
+        } catch (SQLException e) {
+            System.err.println("게임패드 조회 중 오류 발생: " + e.getMessage());
         }
 
         return gamepads;
